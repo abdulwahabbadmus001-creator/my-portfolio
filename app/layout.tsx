@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+// @ts-expect-error Next.js processes this global stylesheet import.
 import "./globals.css";
 
 import { Header, Footer } from "@/components/Site";

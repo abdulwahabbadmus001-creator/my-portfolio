@@ -113,6 +113,21 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    name: "WOB",
+    slug: "wob",
+    status: "Live",
+    kind: "Gaming",
+    year: "2026",
+    role: "Developer",
+    summary:
+      "A small web-based game exploring simple mechanics and interactive storytelling.",
+    built: "Game interface, story progression and interactive elements.",
+    stack: ["TypeScript", "Vite", "Tailwind CSS", "HTML Canvas", "Web Audio API"],
+    repo: gh + "wob",
+    live: "https://wobgaming.netlify.app/",
+    featured: true,
+  },
+  {
     name: "My Journey So Far",
     slug: "my-journey",
     status: "Live",
@@ -141,7 +156,7 @@ export const projects: Project[] = [
   {
     name: "AfriSync",
     slug: "afrisync",
-    status: "In Development",
+    status: "Paused",
     kind: "Offline-first systems",
     year: "2026",
     role: "Developer",
