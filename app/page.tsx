@@ -1,7 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { projects, publications, experience, learning } from "@/data/content";
+import {
+  experience,
+  identity,
+  learning,
+  projects,
+  publications,
+} from "@/data/content";
 
 import { SectionTitle } from "@/components/Site";
 import { ProjectGrid } from "@/components/Projects";
@@ -15,23 +21,16 @@ export default function Home() {
       <section className="container-page py-20 lg:py-28">
         <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_.75fr]">
           <div>
-            <p className="eyebrow mb-8">
-              Wahab Opeyemi Badmus / Research & Software
-            </p>
-
             <h1 className="max-w-3xl text-[clamp(3.1rem,7vw,6.5rem)] leading-[1.07] tracking-[-.07em]">
-              I Build.
-              <br />
-              I Research.
-              <br />I Prompt.
+              {identity.name}
             </h1>
 
             <p className="mt-8 text-2xl tracking-tight sm:text-3xl">
-              Welcome to my world.
+              {identity.headline}
             </p>
 
             <p className="muted mt-8 max-w-lg leading-7">
-              Research · Software · AI Governance · Public-Interest Technology
+              {identity.bio}
             </p>
 
             <div className="mt-10 flex flex-wrap gap-6 text-sm">

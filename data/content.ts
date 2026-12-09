@@ -1,3 +1,15 @@
+export const identity = {
+  name: "Wahab Badmus",
+  url: "https://wbadmus.netlify.app",
+  headline: "AI Journalist, Researcher and Developer for Africa",
+  title: "Wahab Badmus | Africa AI Journalist, Researcher, Developer",
+  description:
+    "Wahab Badmus is an AI journalist, researcher and developer focused on Africa. Head of AI Desk at Hello ICON Magazine. Director at Sourcely and The Visionnaires.",
+  bio: "Wahab Badmus is an AI journalist, researcher and developer focused on Africa. He leads the AI Desk at Hello ICON Magazine. He directs research and innovation at Sourcely and The Visionnaires Nigeria. He works toward inclusive AI policy for the continent.",
+  image: "/images/wahab-cover.webp",
+  linkedin: "https://www.linkedin.com/in/wahab-badmus-6a50a0231",
+  github: "https://github.com/abdulwahabbadmus001-creator",
+};
 export type Status =
   | "Live"
   | "Prototype"

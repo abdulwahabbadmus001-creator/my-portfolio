@@ -6,6 +6,7 @@ import {
   training,
   skills,
   social,
+  identity,
 } from "@/data/content";
 import { SectionTitle } from "@/components/Site";
 export const metadata: Metadata = { title: "About" };
@@ -15,7 +16,7 @@ export default function About() {
       <SectionTitle
         index="About"
         title="Wahab Opeyemi Badmus"
-        description="Research, software, AI governance and public-interest technology."
+        description={identity.bio}
       />
       <div className="grid lg:grid-cols-[1fr_1fr] gap-14">
         <section>
