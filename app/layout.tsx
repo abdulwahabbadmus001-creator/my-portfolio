@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-// @ts-ignore - Next.js processes global CSS imports without a runtime module declaration
 import "./globals.css";
 
 import { Header, Footer } from "@/components/Site";
