@@ -46,7 +46,6 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: identity.name,
-  alternateName: "Wahab Opeyemi Badmus",
   url: identity.url,
   image: `${identity.url}${identity.image}`,
   jobTitle: identity.headline,

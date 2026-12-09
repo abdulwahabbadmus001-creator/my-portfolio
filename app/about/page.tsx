@@ -15,7 +15,7 @@ export default function About() {
     <div className="container-page py-20">
       <SectionTitle
         index="About"
-        title="Wahab Opeyemi Badmus"
+        title={identity.name}
         description={identity.bio}
       />
       <div className="grid lg:grid-cols-[1fr_1fr] gap-14">

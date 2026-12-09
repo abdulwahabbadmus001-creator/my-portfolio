@@ -288,6 +288,12 @@ export const publications = [
 ];
 export const experience = [
   {
+    role: "Investigative Tech Journalist & Head of AI Desk",
+    place: "Hello ICON Magazine",
+    period: "Present",
+    detail: "Investigative technology journalism and leadership of the AI Desk.",
+  },
+  {
     role: "Founder & Analyst / Lead Analyst",
     place: "Africa & Global Power",
     period: "2024–Present",

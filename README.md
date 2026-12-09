@@ -1,4 +1,4 @@
-### Wahab O. Bamdus
+### Wahab Badmus
 
 ### I Build. ###
 

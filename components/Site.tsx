@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { social } from "@/data/content";
+import { identity, social } from "@/data/content";
 export function Header() {
   return (
     <header className="border-b border-[#2c393d]">
@@ -32,7 +32,7 @@ export function Footer() {
   return (
     <footer className="border-t border-[#2c393d] py-10">
       <div className="container-page flex flex-wrap justify-between gap-5 text-sm muted">
-        <p>© {new Date().getFullYear()} Wahab O. Badmus</p>
+        <p>© {new Date().getFullYear()} {identity.name}</p>
         <div className="flex flex-wrap gap-5">
           {social
             .filter((s) => s.url)

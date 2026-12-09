@@ -52,7 +52,7 @@ export default function Home() {
           <figure className="relative aspect-[4/5] overflow-hidden border border-[#2c393d] bg-surface">
             <Image
               src="/images/wahab-cover.webp"
-              alt="Portrait of Wahab Opeyemi Badmus"
+              alt="Portrait of Wahab Badmus"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 35vw"
@@ -60,7 +60,7 @@ export default function Home() {
             />
 
             <figcaption className="absolute inset-x-0 bottom-0 bg-base/80 p-4 font-mono text-xs">
-              WAHAB O. BADMUS / 2026
+              WAHAB BADMUS / 2026
             </figcaption>
           </figure>
         </div>
