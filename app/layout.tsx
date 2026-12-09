@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: identity.description,
   alternates: { canonical: "/" },
   verification: {
-    google: "E1b9r9nWgzaLf1Y_aUwKXtxtudsef51JXjDLFI0754M",
+    google: "Iwz3mG7lyzUo5mtS00TYUYmailOoOkeLwgkePsRNmSo",
   },
   authors: [{ name: identity.name, url: identity.url }],
   keywords: [
