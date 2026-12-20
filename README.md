@@ -1,10 +1,5 @@
 # Wahab Badmus
 
-<<<<<<< HEAD
-## AI Journalist, Researcher and Developer for Africa ##
-
-Wahab Badmus is an AI journalist, researcher and developer focused on Africa. He leads the AI Desk at Hello ICON Magazine. He directs research and innovation at Sourcely and The Visionnaires Nigeria. He works toward inclusive AI policy for the continent.
-=======
 **AI Journalist, Researcher and Developer for Africa**
 
 Wahab Badmus is an AI journalist, researcher and developer focused on Africa. He leads the AI Desk at Hello ICON Magazine. He directs research and innovation at Sourcely and The Visionnaires Nigeria. He works toward inclusive AI policy for the continent.
@@ -43,4 +38,3 @@ npm run lint
 npm run typecheck
 npm run build
 ```
->>>>>>> 3c5440b (New Updates)
