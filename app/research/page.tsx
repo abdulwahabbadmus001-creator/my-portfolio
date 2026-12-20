@@ -1,81 +1,124 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { agpMeta } from "@/data/research";
+import { getPublishedAgpPublications } from "@/lib/content";
+import { ResearchCard } from "@/components/PublicationCards";
+import { ExternalLink, SectionTitle } from "@/components/Site";
 
-import { SectionTitle } from "@/components/Site";
-import { publications } from "@/data/content";
+const pageTitle = "Research";
+const pageDescription =
+  "Independent African AI governance, geopolitics, and technology policy research through Africa & Global Power—with direct links to full texts archived on GitHub.";
 
-export const metadata: Metadata = { title: "Research" };
+export const metadata: Metadata = {
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: "/research" },
+  openGraph: {
+    title: `${pageTitle} | Wahab Badmus`,
+    description: pageDescription,
+    url: "/research",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${pageTitle} | Wahab Badmus`,
+    description: pageDescription,
+  },
+};
 
 export default function Research() {
+  const publications = getPublishedAgpPublications();
+
   return (
     <div className="container-page py-20">
       <SectionTitle
         index="Research"
         title="Policy, technology & power"
-        description="Research is a distinct part of my work, alongside software development."
+        description="Africa & Global Power is my independent research initiative—distinct from my employment, journalism at Hello ICON Magazine, and Personal Brief essays."
+        as="h1"
       />
 
-      <div className="mb-20 grid gap-12 lg:grid-cols-[1fr_.75fr]">
+      <div className="mb-16 grid gap-10 lg:grid-cols-[1.15fr_.85fr]">
         <div>
-          <h2 className="mb-6 text-2xl">Africa & Global Power</h2>
-          <p className="muted leading-8">
-            An independent research and publication initiative examining
-            geopolitics, technology, economics and public policy, with
-            particular attention to African institutions and their place in
-            global decision-making.
-          </p>
-          <a
-            className="text-link mt-6 inline-block"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://github.com/abdulwahabbadmus001-creator/Africa-Global-Power"
-          >
-            Research repository ↗
-          </a>
+          <p className="eyebrow mb-4">Independent Initiative</p>
+          <h2 className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+            {agpMeta.name}
+          </h2>
+          <p className="muted leading-8">{agpMeta.summary}</p>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            <ExternalLink href={agpMeta.repositoryUrl}>
+              AGP research repository
+            </ExternalLink>
+            <ExternalLink href={agpMeta.platformLiveUrl}>
+              AGP web platform
+            </ExternalLink>
+          </div>
         </div>
 
-        <aside className="panel p-7">
+        <aside className="panel p-7 sm:p-8">
           <p className="eyebrow mb-5">Current research question</p>
-          <p className="leading-8">
-            How can African states strengthen their influence in global AI
-            governance when technological capacity, infrastructure, investment,
-            policy expertise and research institutions remain uneven?
-          </p>
+          <p className="leading-8">{agpMeta.researchQuestion}</p>
         </aside>
       </div>
 
       <section className="section">
-        <SectionTitle index="Publications" title="Selected analysis" />
-        <div className="space-y-4">
-          {publications.map((publication) => (
-            <article className="panel p-7" key={publication.title}>
-              <p className="eyebrow">
-                {publication.type} / {publication.year}
-              </p>
-              <h3 className="mt-4 text-xl">{publication.title}</h3>
-              <p className="muted mt-3 leading-7">
-                {publication.subtitle}
-              </p>
-              <a
-                href={publication.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link mt-5 inline-block"
-              >
-                Read / explore ↗
-              </a>
-            </article>
+        <SectionTitle
+          index="Themes"
+          title="Research directions"
+          description="Core questions shaping ongoing policy analysis and monographs."
+        />
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {agpMeta.themes.map((theme) => (
+            <li key={theme} className="panel p-6 leading-7">
+              {theme}
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="section">
-        <SectionTitle index="Methods" title="Research background" />
-        <p className="muted max-w-3xl leading-8">
-          My training in History and Diplomatic Studies informs my approach to
-          contemporary questions. I work with historical inquiry, archival and
-          oral-history research, literature reviews, research synthesis and
-          comparative policy analysis.
-        </p>
+        <SectionTitle
+          index="Publications"
+          title={`Archived publications (${publications.length})`}
+          description="Full texts are version-controlled and publicly accessible in the Africa & Global Power GitHub repository."
+        />
+
+        {publications.length > 0 ? (
+          <div className="space-y-4">
+            {publications.map((publication) => (
+              <ResearchCard key={publication.id} publication={publication} />
+            ))}
+          </div>
+        ) : (
+          <div className="panel p-8">
+            <p className="muted">No published AGP publications yet.</p>
+          </div>
+        )}
+      </section>
+
+      <section className="section">
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr]">
+          <div>
+            <SectionTitle index="Methods" title="Research background" />
+            <p className="muted max-w-3xl leading-8">{agpMeta.methods}</p>
+          </div>
+
+          <aside className="panel self-start p-7">
+            <p className="eyebrow mb-4">Related writing</p>
+            <p className="muted text-sm leading-7">
+              For concise, first-person commentary on AI and technology outside
+              formal AGP research papers, explore{" "}
+              <Link href="/personal-brief" className="text-link">
+                Personal Brief
+              </Link>
+              . For news and investigative reporting, visit{" "}
+              <Link href="/journalism" className="text-link">
+                Journalism
+              </Link>
+              .
+            </p>
+          </aside>
+        </div>
       </section>
     </div>
   );

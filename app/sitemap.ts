@@ -1,12 +1,36 @@
 import type { MetadataRoute } from "next";
 
 import { identity } from "@/data/content";
+import { getPublishedSoftware } from "@/lib/content";
+
+const staticRoutes = [
+  "",
+  "work",
+  "research",
+  "journalism",
+  "personal-brief",
+  "about",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "work", "research", "about"].map((path) => ({
-    url: `${identity.url}/${path}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: path ? 0.7 : 1,
+  const now = new Date();
+
+  const baseEntries: MetadataRoute.Sitemap = staticRoutes.map((path) => ({
+    url: path ? `${identity.url}/${path}` : `${identity.url}/`,
+    lastModified: now,
+    changeFrequency:
+      path === "journalism" || path === "personal-brief" ? "weekly" : "monthly",
+    priority: path ? 0.8 : 1,
   }));
+
+  const softwareEntries: MetadataRoute.Sitemap = getPublishedSoftware().map(
+    (project) => ({
+      url: `${identity.url}/work/${project.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }),
+  );
+
+  return [...baseEntries, ...softwareEntries];
 }
